@@ -171,7 +171,9 @@ mod tests {
 
     #[test]
     fn tekrar_calistirma() {
-        assert_eq!(rerun("dir ç", false), "\x15dir ç\r".as_bytes());
+        // Yarım yazıyı silen Ctrl+U yalnız Unix kabuklarında var.
+        let plain = if cfg!(windows) { "dir ç\r" } else { "\x15dir ç\r" };
+        assert_eq!(rerun("dir ç", false), plain.as_bytes());
         let two = String::from_utf8(rerun("a\nb", true)).unwrap();
         assert!(two.starts_with("\x1b[27;1;27;1;") && two.ends_with("16;1_b\r"));
         assert_eq!(two.matches('\r').count(), 1, "yalnız en sonda çalışır");
