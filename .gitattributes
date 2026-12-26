@@ -1,0 +1,5 @@
+* text=auto
+*.ps1 text
+*.dll binary
+*.exe binary
+*.ttf binary
